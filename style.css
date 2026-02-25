@@ -1,0 +1,166 @@
+:root {
+    --bg: #0a0a0a;
+    --text: #ffffff;
+    --accent: #333333;
+    --grid-gap: 20px;
+    --card-bg: #111111;
+    --font-main: 'Manrope', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+[data-theme="light"] {
+    --bg: #f4f4f4;
+    --text: #1a1a1a;
+    --accent: #e0e0e0;
+    --card-bg: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; cursor: none; /* Ocultamos cursor default */ }
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* --- Custom Cursor --- */
+.cursor-dot, .cursor-outline {
+    position: fixed;
+    top: 0; left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+}
+.cursor-dot { width: 5px; height: 5px; background-color: var(--text); }
+.cursor-outline { width: 30px; height: 30px; border: 1px solid var(--text); transition: width 0.2s, height 0.2s; }
+
+/* --- Nav --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 5vw;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    mix-blend-mode: difference; /* Efecto cool que invierte colores */
+}
+
+.logo-text { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; }
+.logo-studio { font-family: var(--font-mono); font-size: 0.8rem; margin-left: 5px; opacity: 0.7; }
+
+.nav-link {
+    text-decoration: none;
+    color: #fff; /* mix-blend-mode lo arregla */
+    margin-right: 30px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    position: relative;
+}
+
+.theme-btn { background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+/* --- Hero --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 5vw;
+}
+
+.overline { font-family: var(--font-mono); font-size: 0.8rem; margin-bottom: 20px; opacity: 0.6; }
+
+.headline {
+    font-size: clamp(3rem, 10vw, 8rem);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    display: flex;
+    flex-direction: column;
+}
+
+.italic { font-family: var(--font-serif); font-weight: 400; font-style: italic; opacity: 0.8; }
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    right: 5vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+}
+
+.line-down { width: 1px; height: 50px; background: var(--text); margin-top: 10px; animation: grow 2s infinite; }
+
+/* --- Marquee --- */
+.marquee-container { border-top: 1px solid var(--accent); border-bottom: 1px solid var(--accent); padding: 20px 0; overflow: hidden; white-space: nowrap; }
+.marquee-content { display: inline-block; font-family: var(--font-mono); font-size: 1.2rem; animation: marquee 20s linear infinite; }
+
+/* --- Philosophy --- */
+.section { padding: 100px 5vw; }
+.philosophy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; border-top: 1px solid var(--accent); padding-top: 40px; }
+.ph-item h3 { font-family: var(--font-mono); margin-bottom: 15px; font-size: 1rem; opacity: 0.5; }
+.ph-item p, .ph-item li { font-size: 1.5rem; line-height: 1.4; font-weight: 300; }
+.values-list { list-style: none; }
+
+/* --- Work (Bento Grid) --- */
+.section-header { margin-bottom: 60px; }
+.section-header h2 { font-size: 4rem; font-weight: 800; }
+.serif { font-family: var(--font-serif); font-style: italic; }
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 350px);
+    gap: var(--grid-gap);
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease;
+    border: 1px solid var(--accent);
+}
+
+.card:hover { transform: translateY(-5px); }
+
+/* Grid Spans */
+.card-large { grid-column: span 2; }
+.card-tall { grid-row: span 2; }
+
+.card-content { height: 100%; display: flex; flex-direction: column; justify-content: space-between; z-index: 2; position: relative; }
+.tag { font-family: var(--font-mono); font-size: 0.75rem; border: 1px solid var(--text); padding: 5px 10px; border-radius: 20px; width: fit-content; margin-bottom: 15px; }
+.card h3 { font-size: 2rem; margin-bottom: 10px; }
+.card p { opacity: 0.7; font-size: 1rem; max-width: 80%; }
+
+/* Visuals abstractos */
+.visual-box { position: absolute; bottom: -20%; right: -10%; width: 200px; height: 200px; border-radius: 50%; filter: blur(40px); opacity: 0.5; }
+.gradient-1 { background: linear-gradient(45deg, #fff, #888); }
+.pixel-pattern { background: repeating-linear-gradient(45deg, #444 0, #444 1px, transparent 0, transparent 50%); border-radius: 0; filter: none; opacity: 0.2; width: 100%; height: 100%; right: 0; bottom: 0; }
+
+/* --- Footer --- */
+.footer { padding: 50px 5vw; border-top: 1px solid var(--accent); }
+.footer-big-text { font-size: clamp(4rem, 15vw, 12rem); font-weight: 800; text-align: center; letter-spacing: -5px; margin-bottom: 50px; }
+.footer-details { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.9rem; }
+.col a { display: block; color: var(--text); text-decoration: none; margin-bottom: 5px; }
+
+/* Animations */
+@keyframes grow { 0%, 100% { height: 0; opacity: 0; } 50% { height: 50px; opacity: 1; } }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* Mobile */
+@media (max-width: 768px) {
+    .bento-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .card-large, .card-tall { grid-column: auto; grid-row: auto; min-height: 300px; }
+    .headline { font-size: 3rem; }
+}
